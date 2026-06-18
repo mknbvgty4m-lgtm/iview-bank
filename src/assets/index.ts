@@ -3,6 +3,10 @@
 // Example:
 // export { default as Logo } from './svg/logo.svg';
 
-export const ASSETS = {};
+export { default as IciciBankWhite } from './images/icici-bank-white.png';
+
+export const ASSETS = {
+	IciciBankWhite,
+};
 
 export default ASSETS;
