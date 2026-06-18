@@ -1,12 +1,14 @@
 import { Suspense, useEffect, type SyntheticEvent } from 'react';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
-import SecurityIcon from '@mui/icons-material/Security';
+import * as AccountCircleIconModule from '@mui/icons-material/AccountCircle.js';
+import * as NotificationsNoneIconModule from '@mui/icons-material/NotificationsNone.js';
+import * as SecurityIconModule from '@mui/icons-material/Security.js';
 import { Box, Button, Card, CardContent, Container, Grid, Stack, Tab, Tabs, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { CustomerDetailsTab } from '../components/CustomerDetailsTab';
 import { CustomerEmptyState } from '../components/CustomerEmptyState';
 import { CustomerSearchForm } from '../components/CustomerSearchForm';
 import { useCustomer360 } from '../hooks/useCustomer360';
+
+const resolveIcon = (module: any) => module?.default?.default || module?.default || module;
 
 const tabLabels = [
   'Customer Details',
@@ -28,6 +30,10 @@ const Customer360Page = () => {
   const handleTabChange = (_event: SyntheticEvent, newValue: number) => {
     actions.setTab(newValue);
   }; 
+
+  const AccountCircleIcon = resolveIcon(AccountCircleIconModule) as any;
+  const NotificationsNoneIcon = resolveIcon(NotificationsNoneIconModule) as any;
+  const SecurityIcon = resolveIcon(SecurityIconModule) as any;
 
   return (
     <Box sx={{ minHeight: '100vh', backgroundColor: '#F5F5F5' }}>

@@ -1,6 +1,6 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import AddIcon from '@mui/icons-material/Add';
-import SearchIcon from '@mui/icons-material/Search';
+import * as AddIconModule from '@mui/icons-material/Add.js';
+import * as SearchIconModule from '@mui/icons-material/Search.js';
 import {
   Box,
   Button,
@@ -10,6 +10,10 @@ import {
 } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { object, string } from 'yup';
+
+const resolveIcon = (module: any) => module?.default?.default || module?.default || module;
+const AddIcon = resolveIcon(AddIconModule) as any;
+const SearchIcon = resolveIcon(SearchIconModule) as any;
 
 interface CustomerSearchFormProps {
   onSearch: (accountNumber: string) => void;

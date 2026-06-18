@@ -1,5 +1,8 @@
 import { Box, Card, CardContent, Typography } from '@mui/material';
-import SearchOffIcon from '@mui/icons-material/SearchOff';
+import * as SearchOffIconModule from '@mui/icons-material/SearchOff.js';
+
+const resolveIcon = (module: any) => module?.default?.default || module?.default || module;
+const SearchOffIcon = resolveIcon(SearchOffIconModule) as any;
 
 export const CustomerEmptyState = () => (
   <Card elevation={0} sx={{ border: '1px dashed #D95C00', borderRadius: 4, py: 8, px: 4, textAlign: 'center' }}>
