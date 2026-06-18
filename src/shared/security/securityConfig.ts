@@ -32,7 +32,10 @@ export const getRequestId = (): string => {
     if (hasSession) {
       try {
         sessionStorage.setItem('iviewBankRequestId', requestId);
-      } catch {}
+      } catch (error) {
+        // Ignore failures when sessionStorage is unavailable.
+        console.warn('Unable to persist request ID', error);
+      }
     }
 
     return requestId;
@@ -42,7 +45,13 @@ export const getRequestId = (): string => {
 };
 
 export const isMockApiEnabled = (): boolean => {
-  return import.meta.env.VITE_ENABLE_MOCK_API === 'true';
+  const value = import.meta.env.VITE_ENABLE_MOCK_API;
+  if (typeof value === 'string') {
+    return value === 'true';
+  }
+
+  // Default to mock API in development when no explicit flag is provided.
+  return import.meta.env.DEV;
 };
 
 export const getSessionTimeoutMs = (): number => {

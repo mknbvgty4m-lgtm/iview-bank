@@ -1,4 +1,5 @@
 import axiosClient from '../../../shared/api/axiosClient';
+import { isMockApiEnabled } from '../../../shared/security/securityConfig';
 import type { Customer } from '../types/customer360';
 
 export interface SearchCustomerRequest {
@@ -12,7 +13,7 @@ export interface SearchCustomerResponse {
 export const searchCustomer = async (
   payload: SearchCustomerRequest,
 ): Promise<SearchCustomerResponse> => {
-  if (import.meta.env.VITE_ENABLE_MOCK_API === 'true') {
+  if (isMockApiEnabled()) {
     const mockResponse = await import('./customer360Mock');
     return mockResponse.searchCustomer(payload);
   }

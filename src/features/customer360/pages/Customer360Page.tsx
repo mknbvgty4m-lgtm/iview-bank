@@ -1,5 +1,4 @@
-import { Suspense, useEffect } from 'react';
-import type { SyntheticEvent } from 'react';
+import { Suspense, useEffect, type SyntheticEvent } from 'react';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import SecurityIcon from '@mui/icons-material/Security';
@@ -26,9 +25,9 @@ const Customer360Page = () => {
     sessionStorage.setItem('sessionExpiry', String(Date.now() + Number(import.meta.env.VITE_SESSION_TIMEOUT || '900000')));
   }, []);
 
-  const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
+  const handleTabChange = (_event: SyntheticEvent, newValue: number) => {
     actions.setTab(newValue);
-  };
+  }; 
 
   return (
     <Box sx={{ minHeight: '100vh', backgroundColor: '#F5F5F5' }}>

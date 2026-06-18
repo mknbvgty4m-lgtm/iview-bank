@@ -1,4 +1,4 @@
-import { Box, Card, CardContent, Grid, Typography } from '@mui/material';
+import { Card, CardContent, Grid, Typography } from '@mui/material';
 import type { Customer } from '../types/customer360';
 
 interface CustomerDetailsTabProps {
